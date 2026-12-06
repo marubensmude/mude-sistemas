@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0B0B">
+<title>Buscar amostras · Mude Sistemas</title>
+<style>
+  :root { --preto:#0B0B0B; --dourado:#CCA427; --branco:#F4F1EA; --cinza:#6B6B6B; --linha:#E2DDD0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--branco); color:var(--preto); }
+  header { background:var(--preto); color:var(--branco); padding:14px 20px; display:flex; align-items:center; gap:14px; }
+  header img { height:44px; }
+  header .titulo { font-weight:700; letter-spacing:.3px; }
+  header .titulo span { color:var(--dourado); }
+  header .sair { margin-left:auto; background:none; border:1px solid var(--dourado); color:var(--dourado); padding:6px 12px; border-radius:6px; cursor:pointer; }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  .sub { color:var(--cinza); margin:0 0 18px; }
+  .card { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:18px; margin-bottom:18px; }
+  label { display:block; font-size:13px; color:var(--cinza); margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid var(--linha); border-radius:6px; font:inherit; background:#fff; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px){ .grid { grid-template-columns:1fr; } }
+  button.primario { background:var(--preto); color:var(--dourado); border:0; padding:12px 18px; border-radius:8px; font-weight:700; cursor:pointer; margin-top:14px; width:100%; }
+  button.primario:disabled { opacity:.5; cursor:default; }
+  .aviso { padding:10px 12px; border-radius:6px; margin-top:12px; font-size:14px; }
+  .aviso.erro { background:#FBE9E7; color:#8A1C0F; }
+  .aviso.info { background:#F7F0DA; color:#5C4700; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--linha); vertical-align:top; }
+  th { color:var(--cinza); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  .vazio { color:var(--cinza); font-style:italic; padding:8px 0; }
+  .oculto { display:none !important; }
+  .login { max-width:380px; margin:40px auto; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo-mude.png" alt="Mude Imóveis">
+  <div class="titulo">Mude <span>Sistemas</span></div>
+  <button class="sair oculto" id="btnSair">Sair</button>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="telaLogin" class="login oculto">
+    <div class="card">
+      <h1>Entrar</h1>
+      <p class="sub">Use o e-mail e a senha que o administrador liberou para você.</p>
+      <form id="formLogin">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required>
+        <button class="primario" type="submit" id="btnEntrar">Entrar</button>
+      </form>
+      <div id="avisoLogin" class="aviso erro oculto"></div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section id="telaApp" class="oculto">
+    <h1 id="saudacao">Buscar amostras</h1>
+    <p class="sub">Pesquisa no catálogo do Radar. Você recebe só as amostras das suas buscas.</p>
+
+    <div class="card">
+      <form id="formBusca">
+        <div class="grid">
+          <div>
+            <label for="municipio">Município</label>
+            <input id="municipio" value="Dourados" required>
+          </div>
+          <div>
+            <label for="bairro">Bairro</label>
+            <input id="bairro" placeholder="Ex.: Jardim Cristhais I">
+          </div>
+          <div>
+            <label for="tipo">Tipo de imóvel</label>
+            <select id="tipo" required>
+              <option value="Terreno">Terreno</option>
+              <option value="Casa">Casa</option>
+              <option value="Sobrado">Sobrado</option>
+              <option value="Apartamento">Apartamento</option>
+              <option value="Comercial">Comercial</option>
+              <option value="Área rural">Área rural</option>
+            </select>
+          </div>
+          <div class="grid" style="gap:12px">
+            <div>
+              <label for="areaMin">Área mínima (m²)</label>
+              <input id="areaMin" type="number" min="0" step="any">
+            </div>
+            <div>
+              <label for="areaMax">Área máxima (m²)</label>
+              <input id="areaMax" type="number" min="0" step="any">
+            </div>
+          </div>
+        </div>
+        <label for="observacao">Observação (opcional)</label>
+        <textarea id="observacao" rows="2" placeholder="Ex.: terreno plano, uso residencial"></textarea>
+        <button class="primario" type="submit" id="btnBuscar">Buscar amostras</button>
+      </form>
+      <div id="avisoBusca" class="aviso info oculto"></div>
+    </div>
+
+    <div class="card oculto" id="cardResultado">
+      <h1 style="font-size:18px">Resultado</h1>
+      <div id="resultadoInfo" class="sub"></div>
+      <div id="resultadoTabela"></div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:18px">Exemplos da equipe</h1>
+      <div id="exemplosTabela"><p class="vazio">Carregando…</p></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = 'https://fpzftkfuxgyzaqizxcga.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_9Oir4_zxd0stXPWnBv4riA_xRHZnozm';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const num = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const mostrar = (el, msg, tipo = 'info') => { el.className = 'aviso ' + tipo; el.textContent = msg; };
+  const ocultar = (el) => el.classList.add('oculto');
+
+  let pollTimer = null;
+
+  function tabela(lista) {
+    if (!lista || !lista.length) return '<p class="vazio">Nenhuma amostra encontrada.</p>';
+    const linhas = lista.map(a => `
+      <tr>
+        <td>${esc(a.titulo)}<br><small style="color:#6B6B6B">${esc(a.bairro || '')}</small></td>
+        <td class="num">${a.area_terreno ? num.format(a.area_terreno) + ' m²' : (a.area_total ? num.format(a.area_total) + ' m²' : '—')}</td>
+        <td class="num">${a.preco_total != null ? brl.format(a.preco_total) : '—'}</td>
+        <td class="num">${a.preco_m2_total != null ? brl.format(a.preco_m2_total) : '—'}</td>
+        <td>${esc(a.fonte || '')}${a.data ? '<br><small>' + esc(a.data) + '</small>' : ''}</td>
+        <td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">abrir</a>` : ''}</td>
+      </tr>`).join('');
+    return `<table>
+      <thead><tr><th>Imóvel</th><th class="num">Área</th><th class="num">Preço</th><th class="num">R$/m²</th><th>Fonte</th><th></th></tr></thead>
+      <tbody>${linhas}</tbody></table>`;
+  }
+
+  async function carregarExemplos() {
+    const { data, error } = await sb.rpc('amostras_exemplos');
+    $('exemplosTabela').innerHTML = error
+      ? '<p class="vazio">Não foi possível carregar os exemplos.</p>'
+      : tabela(data);
+  }
+
+  async function acompanhar(pedido) {
+    clearInterval(pollTimer);
+    const cardRes = $('cardResultado');
+    cardRes.classList.remove('oculto');
+    const verificar = async () => {
+      const { data, error } = await sb.rpc('amostras_resultado', { p_pedido: pedido });
+      if (error) { mostrar($('avisoBusca'), error.message, 'erro'); clearInterval(pollTimer); return; }
+      if (data.status === 'concluido') {
+        clearInterval(pollTimer);
+        $('resultadoInfo').textContent = `Busca concluída. ${data.amostras.length} amostra(s).`;
+        $('resultadoTabela').innerHTML = tabela(data.amostras);
+        $('btnBuscar').disabled = false;
+      } else if (data.status === 'erro' || data.status === 'cancelado') {
+        clearInterval(pollTimer);
+        $('resultadoInfo').textContent = data.erro || 'A busca não foi concluída. Tente novamente ou avise o administrador.';
+        $('resultadoTabela').innerHTML = '';
+        $('btnBuscar').disabled = false;
+      } else {
+        $('resultadoInfo').textContent = data.progresso || 'Buscando no catálogo do Radar…';
+        $('resultadoTabela').innerHTML = '';
+      }
+    };
+    await verificar();
+    pollTimer = setInterval(verificar, 10000);
+    setTimeout(() => clearInterval(pollTimer), 15 * 60 * 1000); // para após 15 min
+  }
+
+  $('formBusca').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const aviso = $('avisoBusca');
+    ocultar(aviso);
+    $('btnBuscar').disabled = true;
+    const area = (id) => { const v = $(id).value; return v === '' ? null : Number(v); };
+    const { data, error } = await sb.rpc('amostras_solicitar', {
+      p_municipio: $('municipio').value.trim(),
+      p_bairro: $('bairro').value.trim(),
+      p_tipo: $('tipo').value,
+      p_area_min: area('areaMin'),
+      p_area_max: area('areaMax'),
+      p_observacao: $('observacao').value.trim()
+    });
+    if (error) {
+      mostrar(aviso, error.message, 'erro');
+      $('btnBuscar').disabled = false;
+      return;
+    }
+    mostrar(aviso, data.situacao === 'reaproveitado'
+      ? 'Esta busca já foi feita recentemente. Veja o resultado abaixo.'
+      : 'Busca enviada. O resultado aparece aqui em alguns minutos.');
+    acompanhar(data.pedido);
+  });
+
+  async function entrarNoApp(session) {
+    ocultar($('telaLogin'));
+    $('telaApp').classList.remove('oculto');
+    $('btnSair').classList.remove('oculto');
+    const { data } = await sb.from('equipe').select('nome').eq('id', session.user.id).maybeSingle();
+    $('saudacao').textContent = data?.nome ? `Olá, ${data.nome}` : 'Buscar amostras';
+    carregarExemplos();
+  }
+
+  function sairDoApp() {
+    clearInterval(pollTimer);
+    sb.auth.signOut();
+  }
+
+  $('formLogin').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('btnEntrar').disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('senha').value });
+    $('btnEntrar').disabled = false;
+    if (error) mostrar($('avisoLogin'), 'Não entrou: ' + (error.message || 'erro desconhecido') + ' (' + (error.status || '') + ')', 'erro');
+  });
+
+  $('btnSair').addEventListener('click', sairDoApp);
+
+  sb.auth.onAuthStateChange((_evento, session) => {
+    if (session) {
+      entrarNoApp(session);
+    } else {
+      clearInterval(pollTimer);
+      $('telaApp').classList.add('oculto');
+      $('btnSair').classList.add('oculto');
+      $('telaLogin').classList.remove('oculto');
+    }
+  });
+})();
+</script>
+</body>
+</html>

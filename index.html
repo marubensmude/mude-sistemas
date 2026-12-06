@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mude Sistemas">
+<title>Mude Sistemas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{--preto:#0B0B0B;--ouro:#CCA427;--ouro2:#E2B024;--branco:#F4F1EA;--cinza:#8a8478;--linha:#e4dfd2}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--branco);color:var(--preto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100%}
+  header{background:var(--preto);color:var(--branco);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;padding-top:calc(14px + env(safe-area-inset-top))}
+  header img{height:34px;display:block}
+  header .quem{margin-left:auto;text-align:right;font-size:13px;line-height:1.3}
+  header .quem b{color:var(--ouro2);font-weight:600}
+  button{font:inherit;cursor:pointer}
+  .btn-sair{background:none;border:1px solid #3a3a3a;color:var(--branco);border-radius:8px;padding:6px 10px;font-size:12px}
+  main{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+  h1{font-size:22px;margin:4px 0 4px;font-weight:600}
+  .sub{color:var(--cinza);font-size:14px;margin:0 0 18px}
+  .grupo{margin:26px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);font-weight:700}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+  .card h3{margin:0;font-size:15px;font-weight:600}
+  .card p{margin:0;font-size:13px;color:var(--cinza);line-height:1.4;flex:1}
+  .card a,.card span.btn{align-self:flex-start;background:var(--preto);color:var(--ouro2);text-decoration:none;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600}
+  .card span.btn{background:#e9e4d7;color:#9b958a;cursor:default}
+  .tag-adm{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);border:1px solid var(--ouro);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  /* login */
+  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--preto)}
+  .caixa{width:100%;max-width:380px;background:var(--branco);border-radius:16px;padding:30px 26px}
+  .caixa img{height:44px;display:block;margin:0 auto 18px}
+  .caixa h2{margin:0 0 6px;font-size:18px;text-align:center}
+  .caixa .sub{text-align:center;margin-bottom:16px}
+  label{display:block;font-size:13px;margin:12px 0 4px;color:#4a4740}
+  input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfc8b6;border-radius:10px;background:#fff}
+  .entrar{width:100%;margin-top:18px;background:var(--preto);color:var(--ouro2);border:0;border-radius:10px;padding:13px;font-weight:700;font-size:15px}
+  .entrar:disabled{opacity:.6}
+  .aviso{font-size:12px;color:#5b574e;line-height:1.45;margin-top:16px;background:#ece6d6;border-radius:10px;padding:10px 12px}
+  .erro{color:#9a2b1f;font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+  .oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="telaLogin" class="login oculto">
+  <div class="caixa">
+    <img src="logo-mude.png" alt="Mude Imóveis">
+    <h2>Mude Sistemas</h2>
+    <p class="sub">Entre com seu e-mail e senha.</p>
+    <form id="formLogin" autocomplete="on">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+      <button class="entrar" id="btnEntrar" type="submit">Entrar</button>
+    </form>
+    <div class="erro" id="erroLogin"></div>
+    <div class="aviso">As ações realizadas nos sistemas da Mude Imóveis ficam registradas para acompanhamento da administração.</div>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="telaApp" class="oculto">
+  <header>
+    <img src="logo-mude.png" alt="Mude Imóveis">
+    <div class="quem"><b id="nomeUsuario"></b><br><span id="perfilUsuario"></span></div>
+    <button class="btn-sair" id="btnSair" type="button">Sair</button>
+  </header>
+  <main>
+    <h1>Sistemas</h1>
+    <p class="sub">Acesse os sistemas liberados para o seu perfil.</p>
+    <div id="menu"></div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===================== CONFIGURAÇÃO ===================== */
+const SUPABASE_URL = 'https://fpzftkfuxgyzaqizxcga.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9Oir4_zxd0stXPWnBv4riA_xRHZnozm';
+
+/* Sistemas do APP. "url" vazio = "Em breve".
+   "perfis": quem vê. "admin" = só o administrador. */
+const SISTEMAS = [
+  { grupo:'Mercado', nome:'Buscar amostras', desc:'Amostras de imóveis do catálogo do Radar.', url:'amostras/', perfis:['admin','corretor'] },
+  { grupo:'Mercado', nome:'Radar', desc:'Varreduras e briefings de mercado.', url:'', perfis:['admin'] },
+
+  { grupo:'Avaliação', nome:'Mude Avaliações (PTAM)', desc:'Pareceres técnicos de avaliação mercadológica.', url:'', perfis:['admin'], adm:true },
+  { grupo:'Avaliação', nome:'Gerador de PTAM', desc:'Geração dos PTAM da Mude Imóveis.', url:'', perfis:['admin'], adm:true },
+
+  { grupo:'Certidões', nome:'Painel de Certidões Negativas', desc:'Consulta e controle das certidões dos imóveis.', url:'https://marubensmude.github.io/certidoes-mude/', perfis:['admin','corretor'] },
+
+  { grupo:'Financiamento', nome:'Simulador de Financiamento', desc:'Simulação de financiamento para o cliente.', url:'https://marubensmude.github.io/simulador-mude/', perfis:['admin','corretor'] },
+  { grupo:'Financiamento', nome:'Ficha de Simulação', desc:'Preencha e simule. Use "Copiar link" para enviar ao cliente pelo WhatsApp.', url:'https://business.imoveismude.com.br/simulador-mude/ficha.html', perfis:['admin','corretor'] },
+
+  { grupo:'Documentos', nome:'Assinatura Mude', desc:'Envio de documentos para assinatura digital e protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
+  { grupo:'Documentos', nome:'Modelos de Documentos', desc:'Preencha os modelos e envie para assinatura ou protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
+  { grupo:'Documentos', nome:'Mude Registro', desc:'Cálculo do custo de aquisição de imóveis urbanos.', url:'https://business.imoveismude.com.br/mude-registro/', perfis:['admin','corretor'] },
+
+  { grupo:'Clientes', nome:'Autorização de Vendas', desc:'Autorização preenchida pelo corretor, para o cliente assinar.', url:'https://marubensmude.github.io/autorizacao-mude/preencher-interno.html', perfis:['admin','corretor'] },
+  { grupo:'Clientes', nome:'Gestão de Leads Praedium', desc:'Acompanhamento dos leads do Praedium.', url:'https://business.imoveismude.com.br/gestao-leads-mude/', perfis:['admin','corretor'] },
+  { grupo:'Clientes', nome:'Mude Leads', desc:'Leads da Mude Imóveis.', url:'', perfis:['admin','corretor'] },
+  { grupo:'Clientes', nome:'Six Main Points', desc:'Envie o link ao cliente pelo WhatsApp, ou preencha para ele.', url:'https://business.imoveismude.com.br/six-main-points/', perfis:['admin','corretor'] },
+  { grupo:'Clientes', nome:'Gerador de QR Code', desc:'Gere QR Codes para materiais e imóveis.', url:'./qrcode.html', perfis:['admin','corretor'] },
+  { grupo:'Clientes', nome:'Propostas', desc:'Tabelas de preço por empreendimento e propostas para clientes.', url:'https://mude-propostas.netlify.app/', perfis:['admin','corretor'] }
+];
+
+/* ===================== LÓGICA ===================== */
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function mostrar(tela){
+  $('telaLogin').classList.toggle('oculto', tela !== 'login');
+  $('telaApp').classList.toggle('oculto', tela !== 'app');
+}
+
+function montarMenu(perfil){
+  const grupos = {};
+  SISTEMAS.filter(s => s.perfis.includes(perfil)).forEach(s => (grupos[s.grupo] ??= []).push(s));
+  $('menu').innerHTML = Object.entries(grupos).map(([g, itens]) =>
+    `<div class="grupo">${esc(g)}</div><div class="grade">` +
+    itens.map(s => {
+      const botao = s.url
+        ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Abrir</a>`
+        : `<span class="btn">Em breve</span>`;
+      const tag = s.adm ? '<span class="tag-adm">Administrador</span>' : '';
+      return `<div class="card"><h3>${esc(s.nome)}${tag}</h3><p>${esc(s.desc)}</p>${botao}</div>`;
+    }).join('') + `</div>`
+  ).join('');
+}
+
+async function carregarPerfil(user){
+  const { data, error } = await sb.from('equipe')
+    .select('nome, papel, ativo').eq('id', user.id).maybeSingle();
+  if (error) throw error;
+  if (!data || !data.ativo) return null;
+  return data;
+}
+
+async function entrar(ev){
+  ev.preventDefault();
+  $('erroLogin').textContent = '';
+  const btn = $('btnEntrar'); btn.disabled = true; btn.textContent = 'Entrando…';
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: $('email').value.trim(), password: $('senha').value
+    });
+    if (error) throw error;
+    await abrirApp(data.user);
+  } catch (e) {
+    $('erroLogin').textContent = 'Não foi possível entrar. Confira o e-mail e a senha.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Entrar';
+  }
+}
+
+async function abrirApp(user){
+  let perfil;
+  try { perfil = await carregarPerfil(user); }
+  catch (e) { $('erroLogin').textContent = 'Erro ao carregar seu acesso. Tente novamente.'; return; }
+  if (!perfil) {
+    await sb.auth.signOut();
+    mostrar('login');
+    $('erroLogin').textContent = 'Seu acesso ainda não foi liberado. Fale com o administrador.';
+    return;
+  }
+  const papel = perfil.papel === 'admin' ? 'admin' : 'corretor';
+  $('nomeUsuario').textContent = perfil.nome || user.email;
+  $('perfilUsuario').textContent = papel === 'admin' ? 'Administrador' : 'Corretor';
+  montarMenu(papel);
+  mostrar('app');
+}
+
+async function sair(){
+  await sb.auth.signOut();
+  mostrar('login');
+  $('senha').value = '';
+}
+
+$('formLogin').addEventListener('submit', entrar);
+$('btnSair').addEventListener('click', sair);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session && session.user) await abrirApp(session.user);
+  else mostrar('login');
+})();
+</script>
+</body>
+</html>
