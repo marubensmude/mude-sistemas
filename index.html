@@ -133,7 +133,7 @@ function montarMenu(perfil){
     `<div class="grupo">${esc(g)}</div><div class="grade">` +
     itens.map(s => {
       const botao = s.url
-        ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Abrir</a>`
+        ? `<a href="${esc(s.url)}">Abrir</a>`
         : `<span class="btn">Em breve</span>`;
       const tag = s.adm ? '<span class="tag-adm">Administrador</span>' : '';
       return `<div class="card${s.destaque?' destaque':''}"><h3>${esc(s.nome)}${tag}</h3><p>${esc(s.desc)}</p>${botao}</div>`;
