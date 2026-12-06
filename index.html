@@ -29,6 +29,10 @@
   .card h3{margin:0;font-size:15px;font-weight:600}
   .card p{margin:0;font-size:13px;color:var(--cinza);line-height:1.4;flex:1}
   .card a,.card span.btn{align-self:flex-start;background:var(--preto);color:var(--ouro2);text-decoration:none;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600}
+  .card.destaque{grid-column:1/-1;background:linear-gradient(135deg,#0B0B0B 0%,#2a2312 100%);border:1px solid var(--ouro);flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px 22px;min-height:0;padding:20px 22px}
+  .card.destaque h3{color:var(--ouro2);font-size:18px}
+  .card.destaque p{color:#d8cfb6;flex:1 1 260px}
+  .card.destaque a{background:var(--ouro2);color:var(--preto);padding:11px 20px;font-size:14px}
   .card span.btn{background:#e9e4d7;color:#9b958a;cursor:default}
   .tag-adm{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);border:1px solid var(--ouro);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
   /* login */
@@ -89,6 +93,7 @@ const SUPABASE_KEY = 'sb_publishable_9Oir4_zxd0stXPWnBv4riA_xRHZnozm';
 /* Sistemas do APP. "url" vazio = "Em breve".
    "perfis": quem vê. "admin" = só o administrador. */
 const SISTEMAS = [
+  { grupo:'Principal', nome:'Propostas', desc:'Tabelas de preço por empreendimento e propostas para clientes.', url:'https://mude-propostas.netlify.app/', perfis:['admin','corretor'], destaque:true },
   { grupo:'Mercado', nome:'Buscar amostras', desc:'Amostras de imóveis do catálogo do Radar.', url:'amostras/', perfis:['admin','corretor'] },
   { grupo:'Mercado', nome:'Radar', desc:'Varreduras e briefings de mercado.', url:'', perfis:['admin'] },
 
@@ -109,7 +114,6 @@ const SISTEMAS = [
   { grupo:'Clientes', nome:'Mude Leads', desc:'Leads da Mude Imóveis.', url:'', perfis:['admin','corretor'] },
   { grupo:'Clientes', nome:'Six Main Points', desc:'Envie o link ao cliente pelo WhatsApp, ou preencha para ele.', url:'https://business.imoveismude.com.br/six-main-points/', perfis:['admin','corretor'] },
   { grupo:'Clientes', nome:'Gerador de QR Code', desc:'Gere QR Codes para materiais e imóveis.', url:'./qrcode.html', perfis:['admin','corretor'] },
-  { grupo:'Clientes', nome:'Propostas', desc:'Tabelas de preço por empreendimento e propostas para clientes.', url:'https://mude-propostas.netlify.app/', perfis:['admin','corretor'] }
 ];
 
 /* ===================== LÓGICA ===================== */
@@ -132,7 +136,7 @@ function montarMenu(perfil){
         ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Abrir</a>`
         : `<span class="btn">Em breve</span>`;
       const tag = s.adm ? '<span class="tag-adm">Administrador</span>' : '';
-      return `<div class="card"><h3>${esc(s.nome)}${tag}</h3><p>${esc(s.desc)}</p>${botao}</div>`;
+      return `<div class="card${s.destaque?' destaque':''}"><h3>${esc(s.nome)}${tag}</h3><p>${esc(s.desc)}</p>${botao}</div>`;
     }).join('') + `</div>`
   ).join('');
 }
