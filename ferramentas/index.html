@@ -168,7 +168,7 @@
       </div>
       <div class="grade7" id="calGrade"></div>
       <div class="lista-datas" id="calLista"></div>
-      <p class="aviso">Dourados/MS: os feriados nacionais estão marcados. Feriados estaduais e municipais dependem do órgão competente e não estão incluídos aqui. Carnaval é ponto facultativo.</p>
+      <p class="aviso">Inclui feriados nacionais, estaduais de Mato Grosso do Sul e municipal de Dourados. Pontos facultativos (como o Carnaval) aparecem marcados, mas não são descontados nos dias úteis. Confirme sempre o decreto vigente do ano.</p>
     </div>
   </section>
 
@@ -273,7 +273,13 @@ function feriadosDoAno(ano){
     { data:somaDias(p,-2),  nome:'Sexta-feira Santa', tipo:'feriado' },
     { data:somaDias(p,60),  nome:'Corpus Christi', tipo:'feriado' }
   ];
-  return [...fixos, ...moveis];
+  const estaduais = [
+    { data:new Date(ano,9,11), nome:'Criação do Estado de Mato Grosso do Sul (feriado estadual)', tipo:'estadual' }
+  ];
+  const municipais = [
+    { data:new Date(ano,11,20), nome:'Aniversário de Dourados (feriado municipal)', tipo:'municipal' }
+  ];
+  return [...fixos, ...moveis, ...estaduais, ...municipais];
 }
 function comemorativasDoAno(ano){
   const segundoDomingo = (m) => { const d = new Date(ano, m, 1); const w = d.getDay(); return new Date(ano, m, 1 + ((7 - w) % 7) + 7); };
@@ -282,7 +288,6 @@ function comemorativasDoAno(ano){
     { data:new Date(ano,5,12), nome:'Dia dos Namorados' },
     { data:segundoDomingo(4),  nome:'Dia das Mães' },
     { data:segundoDomingo(7),  nome:'Dia dos Pais' },
-    { data:new Date(ano,9,11), nome:'Dia do Estado de Mato Grosso do Sul' },
     { data:new Date(ano,9,12), nome:'Dia das Crianças' },
     { data:new Date(ano,9,15), nome:'Dia do Professor' },
     { data:new Date(ano,11,31),nome:'Véspera de Ano Novo' }
@@ -295,7 +300,7 @@ function mapaDatas(ano){
   return m;
 }
 function ehFeriado(d){
-  const f = feriadosDoAno(d.getFullYear()).find(x => iso(x.data) === iso(d) && x.tipo === 'feriado');
+  const f = feriadosDoAno(d.getFullYear()).find(x => iso(x.data) === iso(d) && x.tipo !== 'ponto');
   return !!f;
 }
 const ehDiaUtil = d => d.getDay() !== 0 && d.getDay() !== 6 && !ehFeriado(d);
