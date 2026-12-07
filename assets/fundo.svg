@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07080B"/>
+      <stop offset="1" stop-color="#14120B"/>
+    </linearGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D4A935" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#F0C75E" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#D4A935" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <g stroke="#D4A935" stroke-opacity=".10" stroke-width="1">
+    <path d="M0 120H1600M0 240H1600M0 360H1600M0 480H1600M0 600H1600M0 720H1600M0 840H1600M0 960H1600"/>
+    <path d="M160 0V1000M320 0V1000M480 0V1000M640 0V1000M800 0V1000M960 0V1000M1120 0V1000M1280 0V1000M1440 0V1000"/>
+  </g>
+  <g fill="#D4A935" fill-opacity=".05">
+    <rect x="1080" y="520" width="90" height="480"/>
+    <rect x="1190" y="380" width="120" height="620"/>
+    <rect x="1330" y="460" width="80" height="540"/>
+    <rect x="1430" y="250" width="110" height="750"/>
+    <rect x="1560" y="560" width="70" height="440"/>
+    <rect x="980" y="640" width="70" height="360"/>
+  </g>
+  <g stroke="#F0C75E" stroke-opacity=".18" fill="none">
+    <path d="M1080 540h90M1080 600h90M1190 420h120M1190 480h120M1330 500h80M1430 300h110M1430 360h110"/>
+  </g>
+  <path d="M0 780 L400 700 L800 760 L1200 680 L1600 740" stroke="url(#ouro)" stroke-width="2" fill="none"/>
+  <path d="M0 830 L400 760 L800 820 L1200 740 L1600 800" stroke="url(#ouro)" stroke-width="1" fill="none" opacity=".6"/>
+  <g stroke="#F0C75E" stroke-opacity=".25" fill="none" stroke-width="1">
+    <polygon points="200,120 240,144 240,192 200,216 160,192 160,144"/>
+    <polygon points="280,120 320,144 320,192 280,216 240,192 240,144"/>
+    <polygon points="240,192 280,216 280,264 240,288 200,264 200,216"/>
+  </g>
+</svg>

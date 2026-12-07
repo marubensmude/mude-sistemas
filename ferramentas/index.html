@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080B">
+<meta name="robots" content="noindex,nofollow">
+<title>Ferramentas úteis · Mude Sistemas</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--preto:#07080B;--ouro:#D4A935;--ouro2:#F0C75E;--texto:#EDE8DA;--cinza:#9A9485;--vidro:rgba(255,255,255,.05);--borda:rgba(240,199,94,.18)}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--preto);color:var(--texto);font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:radial-gradient(1000px 500px at 0% -10%,rgba(212,169,53,.14),transparent 60%),url("../assets/fundo.svg") center/cover fixed no-repeat,var(--preto)}
+  button,input,select{font:inherit}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(7,8,11,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borda)}
+  header a{color:var(--ouro2);text-decoration:none;font-weight:700;font-size:13px}
+  header h1{margin:0 0 0 auto;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--ouro2)}
+  main{max-width:960px;margin:0 auto;padding:18px 14px 40px}
+  nav.abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+  nav.abas::-webkit-scrollbar{display:none}
+  nav.abas button{flex:0 0 auto;background:var(--vidro);border:1px solid rgba(255,255,255,.08);color:var(--cinza);padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+  nav.abas button.ativa{color:var(--preto);background:linear-gradient(135deg,#F0C75E,#D4A935);border-color:transparent;box-shadow:0 8px 22px rgba(212,169,53,.3)}
+  section.painel{display:none;animation:subir .4s ease both}
+  section.painel.ativo{display:block}
+  .vidro{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:14px}
+  h2{margin:0 0 4px;font-size:18px;font-weight:800;color:var(--ouro2)}
+  p.ajuda{margin:0 0 14px;font-size:13px;color:var(--cinza);line-height:1.5}
+  .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+  input,select{width:100%;padding:12px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid rgba(240,199,94,.2);color:var(--texto);font-size:16px;outline:none}
+  input:focus,select:focus{border-color:var(--ouro2);box-shadow:0 0 0 3px rgba(240,199,94,.15)}
+  .btn{padding:12px 16px;border:0;border-radius:12px;font-weight:800;color:var(--preto);background:linear-gradient(135deg,#F0C75E,#D4A935);cursor:pointer}
+  .btn.sec{background:transparent;color:var(--ouro2);border:1px solid rgba(240,199,94,.35)}
+  .btn.perigo{background:transparent;color:#F08A7E;border:1px solid rgba(240,138,126,.4)}
+  .res{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .res div{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px}
+  .res small{display:block;font-size:11px;color:var(--cinza);text-transform:uppercase;letter-spacing:.06em}
+  .res b{display:block;margin-top:4px;font-size:18px;color:var(--texto)}
+  .res .dest b{color:var(--ouro2)}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  td,th{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left}
+  th{color:var(--cinza);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:520px){table{font-size:12px}td,th{padding:7px 4px}}
+  .cal-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .cal-topo b{font-size:16px;color:var(--ouro2)}
+  .grade7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .grade7 .dow{font-size:11px;color:var(--cinza);text-align:center;text-transform:uppercase;padding:4px 0}
+  .dia{position:relative;min-height:52px;border-radius:12px;padding:6px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.05);font-size:13px}
+  .dia.fds{color:#8a8476}
+  .dia.hoje{border-color:var(--ouro2);box-shadow:0 0 14px rgba(240,199,94,.25)}
+  .dia.feriado{background:linear-gradient(160deg,rgba(212,169,53,.25),rgba(0,0,0,.3))}
+  .dia.feriado::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ouro2)}
+  .dia.comem::before{content:"";position:absolute;left:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:#7fd1ff}
+  .dia .n{font-weight:700}
+  .lista-datas{margin-top:14px;font-size:14px;line-height:1.8}
+  .lista-datas span{color:var(--cinza)}
+  .ag-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);margin-top:10px}
+  .ag-item .hora{min-width:64px;font-weight:800;color:var(--ouro2);font-variant-numeric:tabular-nums}
+  .ag-item .txt{flex:1;font-size:14px;line-height:1.45}
+  .ag-item .txt small{color:var(--cinza);display:block}
+  .ag-item.feito{opacity:.45}
+  .ag-item.feito .txt{text-decoration:line-through}
+  .ag-acoes{display:flex;gap:6px;flex-direction:column}
+  .ag-acoes button{font-size:12px;padding:6px 10px;border-radius:9px;cursor:pointer}
+  .lembrete{position:fixed;left:12px;right:12px;bottom:14px;z-index:20;background:linear-gradient(135deg,#F0C75E,#D4A935);color:var(--preto);border-radius:16px;padding:14px 16px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.5);display:none}
+  .lembrete.ativo{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .lembrete button{background:var(--preto);color:var(--ouro2);border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+  .aviso{font-size:12px;color:var(--cinza);line-height:1.5;margin-top:10px}
+  .oculto{display:none!important}
+  @keyframes subir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← Sistemas</a>
+  <h1>Ferramentas úteis</h1>
+</header>
+
+<main>
+  <nav class="abas" role="tablist">
+    <button data-aba="financeira">Financeira</button>
+    <button data-aba="datas">Datas</button>
+    <button data-aba="calendario">Calendário</button>
+    <button data-aba="agenda">Agenda</button>
+    <button data-aba="conversor">Conversor</button>
+    <button data-aba="comissao">Comissão e impostos</button>
+  </nav>
+
+  <!-- FINANCEIRA -->
+  <section class="painel" id="financeira">
+    <div class="vidro">
+      <h2>Calculadora financeira</h2>
+      <p class="ajuda">Simule parcelas de financiamento pela Tabela Price e pelo SAC, veja o total de juros e calcule valor futuro de aplicações.</p>
+      <div class="campos">
+        <div><label for="fVP">Valor financiado (R$)</label><input id="fVP" type="number" step="0.01" value="300000"></div>
+        <div><label for="fTaxa">Juros ao mês (%)</label><input id="fTaxa" type="number" step="0.01" value="1"></div>
+        <div><label for="fPrazo">Prazo (meses)</label><input id="fPrazo" type="number" step="1" value="360"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="fCalcular">Calcular parcelas</button></div>
+      <div class="res" id="fRes"></div>
+      <div id="fTab"></div>
+    </div>
+
+    <div class="vidro">
+      <h2>Valor futuro</h2>
+      <p class="ajuda">Quanto um valor cresce com juros compostos mensais.</p>
+      <div class="campos">
+        <div><label for="vfVP">Valor inicial (R$)</label><input id="vfVP" type="number" step="0.01" value="100000"></div>
+        <div><label for="vfTaxa">Rentabilidade ao mês (%)</label><input id="vfTaxa" type="number" step="0.01" value="0.8"></div>
+        <div><label for="vfMeses">Período (meses)</label><input id="vfMeses" type="number" step="1" value="24"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn sec" id="vfCalcular">Calcular</button></div>
+      <div class="res" id="vfRes"></div>
+    </div>
+
+    <div class="vidro">
+      <h2>Converter taxas</h2>
+      <p class="ajuda">Taxa anual equivalente à taxa mensal, e o contrário.</p>
+      <div class="campos">
+        <div><label for="tAnual">Taxa anual (%)</label><input id="tAnual" type="number" step="0.01" value="12"></div>
+        <div><label for="tMensal">Taxa mensal (%)</label><input id="tMensal" type="number" step="0.01" value="1"></div>
+      </div>
+      <div class="res" id="tRes"></div>
+    </div>
+  </section>
+
+  <!-- DATAS -->
+  <section class="painel" id="datas">
+    <div class="vidro">
+      <h2>Diferença entre datas</h2>
+      <p class="ajuda">Mostra o intervalo em dias corridos, em meses e anos, e os dias úteis (sem sábados, domingos e feriados nacionais).</p>
+      <div class="campos">
+        <div><label for="dIni">Data inicial</label><input id="dIni" type="date"></div>
+        <div><label for="dFim">Data final</label><input id="dFim" type="date"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="dCalcular">Calcular intervalo</button></div>
+      <div class="res" id="dRes"></div>
+    </div>
+
+    <div class="vidro">
+      <h2>Somar prazo a uma data</h2>
+      <p class="ajuda">Descubra a data limite de um prazo em dias úteis ou corridos.</p>
+      <div class="campos">
+        <div><label for="sData">Data de partida</label><input id="sData" type="date"></div>
+        <div><label for="sDias">Quantidade de dias</label><input id="sDias" type="number" step="1" value="15"></div>
+        <div><label for="sTipo">Tipo</label>
+          <select id="sTipo"><option value="uteis">Dias úteis</option><option value="corridos">Dias corridos</option></select></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="sCalcular">Calcular data</button></div>
+      <div class="res" id="sRes"></div>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section class="painel" id="calendario">
+    <div class="vidro">
+      <div class="cal-topo">
+        <button class="btn sec" id="calAnt" aria-label="Mês anterior">‹</button>
+        <b id="calTitulo"></b>
+        <button class="btn sec" id="calProx" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="grade7" id="calGrade"></div>
+      <div class="lista-datas" id="calLista"></div>
+      <p class="aviso">Dourados/MS: os feriados nacionais estão marcados. Feriados estaduais e municipais dependem do órgão competente e não estão incluídos aqui. Carnaval é ponto facultativo.</p>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="painel" id="agenda">
+    <div class="vidro">
+      <h2>Nova atividade</h2>
+      <p class="ajuda">Visitas, reuniões, retornos e prazos. O aviso aparece aqui no sistema quando o horário se aproxima.</p>
+      <div class="campos">
+        <div><label for="aTitulo">Compromisso</label><input id="aTitulo" type="text" placeholder="Ex.: Visita Rua das Garças"></div>
+        <div><label for="aData">Data</label><input id="aData" type="date"></div>
+        <div><label for="aHora">Horário</label><input id="aHora" type="time"></div>
+        <div><label for="aCliente">Cliente (opcional)</label><input id="aCliente" type="text"></div>
+        <div><label for="aLocal">Local (opcional)</label><input id="aLocal" type="text"></div>
+        <div><label for="aAviso">Avisar antes</label>
+          <select id="aAviso"><option value="0">No horário</option><option value="15" selected>15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="1440">1 dia</option></select></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="aSalvar">Adicionar à agenda</button>
+        <button class="btn sec" id="aNotif">Ativar avisos no navegador</button>
+      </div>
+      <p class="aviso">Os compromissos ficam salvos neste aparelho e neste navegador. Não são enviados para outros colaboradores.</p>
+    </div>
+
+    <div class="vidro">
+      <h2>Próximas atividades</h2>
+      <div id="aLista"></div>
+    </div>
+  </section>
+
+  <!-- CONVERSOR -->
+  <section class="painel" id="conversor">
+    <div class="vidro">
+      <h2>Conversor de medidas</h2>
+      <p class="ajuda">Áreas (incluindo alqueires paulista e mineiro) e distâncias.</p>
+      <div class="campos">
+        <div><label for="cTipo">Grandeza</label>
+          <select id="cTipo"><option value="area">Área</option><option value="distancia">Distância</option></select></div>
+        <div><label for="cValor">Valor</label><input id="cValor" type="number" step="any" value="1"></div>
+        <div><label for="cDe">De</label><select id="cDe"></select></div>
+        <div><label for="cPara">Para</label><select id="cPara"></select></div>
+      </div>
+      <div class="res" id="cRes"></div>
+      <div id="cTab"></div>
+      <p class="aviso">Alqueire paulista = 24.200 m². Alqueire mineiro = 48.400 m². Os valores são exatos pelas definições usuais; confirme a medida oficial de cada terreno na matrícula.</p>
+    </div>
+  </section>
+
+  <!-- COMISSÃO -->
+  <section class="painel" id="comissao">
+    <div class="vidro">
+      <h2>Comissão e impostos</h2>
+      <p class="ajuda">Estimativa do quanto sobra da comissão. Os percentuais são editáveis e devem ser ajustados ao seu regime tributário e às regras da sua imobiliária.</p>
+      <div class="campos">
+        <div><label for="kVenda">Valor de venda (R$)</label><input id="kVenda" type="number" step="0.01" value="500000"></div>
+        <div><label for="kCom">Comissão (%)</label><input id="kCom" type="number" step="0.01" value="6"></div>
+        <div><label for="kImp">Impostos sobre a comissão (%)</label><input id="kImp" type="number" step="0.01" value="0"></div>
+        <div><label for="kDiv">Parte do corretor (%)</label><input id="kDiv" type="number" step="0.01" value="50"></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn" id="kCalcular">Calcular</button></div>
+      <div class="res" id="kRes"></div>
+      <p class="aviso">A parte do corretor é aplicada sobre a comissão líquida (depois dos impostos). Esta ferramenta é uma estimativa e não substitui a orientação do seu contador.</p>
+    </div>
+  </section>
+</main>
+
+<div class="lembrete" id="lembrete" role="alert">
+  <span id="lembreteTxt"></span>
+  <button id="lembreteOk" type="button">OK</button>
+</div>
+
+<script>
+/* ===================== UTILIDADES ===================== */
+const $ = id => document.getElementById(id);
+const BRL = v => (isFinite(v) ? v : 0).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+const num = (v, d=2) => (isFinite(v) ? v : 0).toLocaleString('pt-BR', { minimumFractionDigits:d, maximumFractionDigits:d });
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseISO = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const DIA = 86400000;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Páscoa (algoritmo de Meeus/Jones/Butcher) */
+function pascoa(ano){
+  const a = ano % 19, b = Math.floor(ano/100), c = ano % 100, d = Math.floor(b/4), e = b % 4;
+  const f = Math.floor((b+8)/25), g = Math.floor((b-f+1)/3), h = (19*a + b - d - g + 15) % 30;
+  const i = Math.floor(c/4), k = c % 4, l = (32 + 2*e + 2*i - h - k) % 7, m = Math.floor((a + 11*h + 22*l)/451);
+  const mes = Math.floor((h + l - 7*m + 114)/31), dia = ((h + l - 7*m + 114) % 31) + 1;
+  return new Date(ano, mes-1, dia);
+}
+
+/* Feriados nacionais (fixos e móveis) e datas comemorativas */
+function feriadosDoAno(ano){
+  const p = pascoa(ano), somaDias = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+  const fixos = [
+    [1,1,'Confraternização Universal'],[4,21,'Tiradentes'],[5,1,'Dia do Trabalho'],[9,7,'Independência do Brasil'],
+    [10,12,'Nossa Senhora Aparecida'],[11,2,'Finados'],[11,15,'Proclamação da República'],
+    [11,20,'Dia Nacional de Zumbi e da Consciência Negra'],[12,25,'Natal']
+  ].map(([m,d,n]) => ({ data:new Date(ano,m-1,d), nome:n, tipo:'feriado' }));
+  const moveis = [
+    { data:somaDias(p,-47), nome:'Carnaval (ponto facultativo)', tipo:'ponto' },
+    { data:somaDias(p,-2),  nome:'Sexta-feira Santa', tipo:'feriado' },
+    { data:somaDias(p,60),  nome:'Corpus Christi', tipo:'feriado' }
+  ];
+  return [...fixos, ...moveis];
+}
+function comemorativasDoAno(ano){
+  const segundoDomingo = (m) => { const d = new Date(ano, m, 1); const w = d.getDay(); return new Date(ano, m, 1 + ((7 - w) % 7) + 7); };
+  return [
+    { data:new Date(ano,2,8),  nome:'Dia Internacional da Mulher' },
+    { data:new Date(ano,5,12), nome:'Dia dos Namorados' },
+    { data:segundoDomingo(4),  nome:'Dia das Mães' },
+    { data:segundoDomingo(7),  nome:'Dia dos Pais' },
+    { data:new Date(ano,9,11), nome:'Dia do Estado de Mato Grosso do Sul' },
+    { data:new Date(ano,9,12), nome:'Dia das Crianças' },
+    { data:new Date(ano,9,15), nome:'Dia do Professor' },
+    { data:new Date(ano,11,31),nome:'Véspera de Ano Novo' }
+  ];
+}
+function mapaDatas(ano){
+  const m = new Map();
+  feriadosDoAno(ano).forEach(f => m.set(iso(f.data), { nome:f.nome, tipo:f.tipo }));
+  comemorativasDoAno(ano).forEach(c => { const k = iso(c.data); if (!m.has(k)) m.set(k, { nome:c.nome, tipo:'comem' }); });
+  return m;
+}
+function ehFeriado(d){
+  const f = feriadosDoAno(d.getFullYear()).find(x => iso(x.data) === iso(d) && x.tipo === 'feriado');
+  return !!f;
+}
+const ehDiaUtil = d => d.getDay() !== 0 && d.getDay() !== 6 && !ehFeriado(d);
+
+/* ===================== ABAS ===================== */
+function abrirAba(id){
+  if (!document.getElementById(id)) id = 'financeira';
+  document.querySelectorAll('section.painel').forEach(s => s.classList.toggle('ativo', s.id === id));
+  document.querySelectorAll('nav.abas button').forEach(b => b.classList.toggle('ativa', b.dataset.aba === id));
+  if (id === 'calendario') desenharCalendario();
+  if (id === 'agenda') listarAgenda();
+}
+document.querySelectorAll('nav.abas button').forEach(b => b.addEventListener('click', () => {
+  history.replaceState(null, '', '#' + b.dataset.aba); abrirAba(b.dataset.aba);
+}));
+window.addEventListener('hashchange', () => abrirAba(location.hash.slice(1)));
+
+/* ===================== FINANCEIRA ===================== */
+function calcularFinanciamento(){
+  const P = parseFloat($('fVP').value), i = parseFloat($('fTaxa').value)/100, n = parseInt($('fPrazo').value, 10);
+  if (!(P > 0 && n > 0)) { $('fRes').innerHTML = '<div><small>Preencha valor e prazo</small></div>'; return; }
+  const price = i > 0 ? P*i/(1-Math.pow(1+i,-n)) : P/n;
+  const priceTotal = price*n;
+  const amort = P/n;
+  const sacPrimeira = amort + P*i, sacUltima = amort + amort*i;
+  let saldo = P, jurosSac = 0;
+  for (let k = 0; k < n; k++){ const j = saldo*i; jurosSac += j; saldo -= amort; }
+  $('fRes').innerHTML = `
+    <div class="dest"><small>Parcela Price (fixa)</small><b>${BRL(price)}</b></div>
+    <div><small>Total pago (Price)</small><b>${BRL(priceTotal)}</b></div>
+    <div><small>Juros totais (Price)</small><b>${BRL(priceTotal-P)}</b></div>
+    <div><small>1ª parcela SAC</small><b>${BRL(sacPrimeira)}</b></div>
+    <div><small>Última parcela SAC</small><b>${BRL(sacUltima)}</b></div>
+    <div><small>Juros totais (SAC)</small><b>${BRL(jurosSac)}</b></div>`;
+  let linhas = '';
+  const mostrar = [1,2,12,Math.round(n/2),n].filter((v,idx,arr)=> v>=1 && v<=n && arr.indexOf(v)===idx).sort((a,b)=>a-b);
+  mostrar.forEach(mes => {
+    const saldoAntes = P - amort*(mes-1);
+    const jSac = saldoAntes*i;
+    linhas += `<tr><td>${mes}ª</td><td class="num">${BRL(price)}</td><td class="num">${BRL(amort+jSac)}</td><td class="num">${BRL(Math.max(0,P-amort*mes))}</td></tr>`;
+  });
+  $('fTab').innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Parcela</th><th class="num">Price</th><th class="num">SAC</th><th class="num">Saldo devedor (SAC)</th></tr></thead><tbody>${linhas}</tbody></table></div>
+    <p class="aviso">Simulação para orientação. Bancos podem usar outras taxas, seguros e tarifas. Confirme sempre na instituição financeira.</p>`;
+}
+function calcularValorFuturo(){
+  const V = parseFloat($('vfVP').value), i = parseFloat($('vfTaxa').value)/100, n = parseInt($('vfMeses').value, 10);
+  const vf = V*Math.pow(1+i, n);
+  $('vfRes').innerHTML = `<div class="dest"><small>Valor futuro</small><b>${BRL(vf)}</b></div>
+    <div><small>Ganho no período</small><b>${BRL(vf-V)}</b></div>`;
+}
+function converterTaxas(origem){
+  const a = parseFloat($('tAnual').value)/100, m = parseFloat($('tMensal').value)/100;
+  if (origem === 'anual'){ const mm = Math.pow(1+a, 1/12)-1; $('tMensal').value = (mm*100).toFixed(4); }
+  else { const aa = Math.pow(1+m, 12)-1; $('tAnual').value = (aa*100).toFixed(4); }
+  const aa = Math.pow(1+parseFloat($('tMensal').value)/100, 12)-1;
+  $('tRes').innerHTML = `<div class="dest"><small>Taxa anual efetiva</small><b>${num(aa*100,2)}%</b></div>`;
+}
+$('fCalcular').addEventListener('click', calcularFinanciamento);
+$('vfCalcular').addEventListener('click', calcularValorFuturo);
+$('tAnual').addEventListener('change', () => converterTaxas('anual'));
+$('tMensal').addEventListener('change', () => converterTaxas('mensal'));
+calcularFinanciamento(); calcularValorFuturo(); converterTaxas('mensal');
+
+/* ===================== DATAS ===================== */
+function diferencaDatas(){
+  if (!$('dIni').value || !$('dFim').value){ $('dRes').innerHTML = '<div><small>Informe as duas datas</small></div>'; return; }
+  let a = parseISO($('dIni').value), b = parseISO($('dFim').value);
+  let sinal = 1; if (b < a){ [a,b] = [b,a]; sinal = -1; }
+  const corridos = Math.round((b-a)/DIA);
+  let anos = b.getFullYear()-a.getFullYear(), meses = b.getMonth()-a.getMonth(), dias = b.getDate()-a.getDate();
+  if (dias < 0){ meses--; dias += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if (meses < 0){ anos--; meses += 12; }
+  let uteis = 0;
+  for (let d = new Date(a.getTime()+DIA); d <= b; d = new Date(d.getTime()+DIA)) if (ehDiaUtil(d)) uteis++;
+  $('dRes').innerHTML = `
+    <div class="dest"><small>Dias corridos</small><b>${corridos}</b></div>
+    <div><small>Dias úteis</small><b>${uteis}</b></div>
+    <div><small>Tempo</small><b>${anos} a · ${meses} m · ${dias} d</b></div>
+    <div><small>Sentido</small><b>${sinal>0?'Final após inicial':'Final antes da inicial'}</b></div>`;
+}
+function somarPrazo(){
+  if (!$('sData').value){ $('sRes').innerHTML = '<div><small>Informe a data de partida</small></div>'; return; }
+  const n = parseInt($('sDias').value, 10) || 0, tipo = $('sTipo').value;
+  let d = parseISO($('sData').value);
+  if (tipo === 'corridos') d = new Date(d.getTime()+n*DIA);
+  else { let c = 0; while (c < n){ d = new Date(d.getTime()+DIA); if (ehDiaUtil(d)) c++; } }
+  const dias = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  $('sRes').innerHTML = `<div class="dest"><small>Data limite</small><b>${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}</b></div>
+    <div><small>Dia da semana</small><b>${dias[d.getDay()]}</b></div>`;
+}
+$('dCalcular').addEventListener('click', diferencaDatas);
+$('sCalcular').addEventListener('click', somarPrazo);
+(() => { const h = new Date(); $('sData').value = iso(h); $('dIni').value = iso(h); })();
+
+/* ===================== CALENDÁRIO ===================== */
+let calRef = new Date(); calRef.setDate(1);
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function desenharCalendario(){
+  const ano = calRef.getFullYear(), mes = calRef.getMonth();
+  $('calTitulo').textContent = `${MESES[mes].replace(/^./, c => c.toUpperCase())} de ${ano}`;
+  const mapa = mapaDatas(ano);
+  const primeiro = new Date(ano, mes, 1).getDay(), total = new Date(ano, mes+1, 0).getDate();
+  const hoje = iso(new Date());
+  let html = ['D','S','T','Q','Q','S','S'].map(x => `<div class="dow">${x}</div>`).join('');
+  for (let v = 0; v < primeiro; v++) html += '<div></div>';
+  const lista = [];
+  for (let dia = 1; dia <= total; dia++){
+    const d = new Date(ano, mes, dia), k = iso(d), info = mapa.get(k);
+    const cls = ['dia', (d.getDay()===0||d.getDay()===6)?'fds':'', k===hoje?'hoje':'', info?(info.tipo==='comem'?'comem':'feriado'):''].join(' ');
+    html += `<div class="${cls}" title="${info?esc(info.nome):''}"><span class="n">${dia}</span></div>`;
+    if (info) lista.push(`${pad(dia)}/${pad(mes+1)} · ${esc(info.nome)}${info.tipo==='ponto'?' <span>(ponto facultativo)</span>':''}`);
+  }
+  $('calGrade').innerHTML = html;
+  $('calLista').innerHTML = lista.length ? lista.join('<br>') : '<span>Nenhuma data marcada neste mês.</span>';
+}
+$('calAnt').addEventListener('click', () => { calRef.setMonth(calRef.getMonth()-1); desenharCalendario(); });
+$('calProx').addEventListener('click', () => { calRef.setMonth(calRef.getMonth()+1); desenharCalendario(); });
+
+/* ===================== AGENDA ===================== */
+const CHAVE = 'mude-agenda-v1';
+const lerAgenda = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch(e){ return []; } };
+const gravarAgenda = a => { try { localStorage.setItem(CHAVE, JSON.stringify(a)); } catch(e){} };
+function quando(item){ return new Date(`${item.data}T${item.hora || '00:00'}:00`); }
+
+function listarAgenda(){
+  const itens = lerAgenda().sort((x,y) => quando(x)-quando(y));
+  if (!itens.length){ $('aLista').innerHTML = '<p class="ajuda">Nenhuma atividade cadastrada.</p>'; return; }
+  $('aLista').innerHTML = itens.map(it => {
+    const d = quando(it);
+    const dia = `${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+    const extra = [it.cliente, it.local].filter(Boolean).map(esc).join(' · ');
+    return `<div class="ag-item ${it.feito?'feito':''}">
+      <div class="hora">${it.hora || '--:--'}<small style="display:block;color:var(--cinza);font-weight:600">${dia}</small></div>
+      <div class="txt"><b>${esc(it.titulo)}</b>${extra?`<small>${extra}</small>`:''}</div>
+      <div class="ag-acoes">
+        <button class="btn sec" data-acao="feito" data-id="${it.id}">${it.feito?'Reabrir':'Concluir'}</button>
+        <button class="btn perigo" data-acao="excluir" data-id="${it.id}">Excluir</button>
+      </div></div>`;
+  }).join('');
+}
+$('aLista').addEventListener('click', e => {
+  const b = e.target.closest('button[data-acao]'); if (!b) return;
+  let a = lerAgenda();
+  if (b.dataset.acao === 'excluir'){ if (!confirm('Excluir esta atividade?')) return; a = a.filter(x => x.id !== b.dataset.id); }
+  if (b.dataset.acao === 'feito'){ a = a.map(x => x.id === b.dataset.id ? {...x, feito:!x.feito} : x); }
+  gravarAgenda(a); listarAgenda();
+});
+$('aSalvar').addEventListener('click', () => {
+  const titulo = $('aTitulo').value.trim(), data = $('aData').value;
+  if (!titulo || !data){ alert('Informe o compromisso e a data.'); return; }
+  const a = lerAgenda();
+  a.push({ id: String(Date.now()), titulo, data, hora: $('aHora').value || '', cliente: $('aCliente').value.trim(), local: $('aLocal').value.trim(), aviso: parseInt($('aAviso').value,10), feito:false });
+  gravarAgenda(a);
+  ['aTitulo','aCliente','aLocal'].forEach(id => $(id).value = '');
+  listarAgenda();
+});
+
+/* Lembretes enquanto o APP estiver aberto */
+const avisados = new Set(JSON.parse(sessionStorage.getItem('mude-avisados') || '[]'));
+function verificarLembretes(){
+  const agora = Date.now();
+  lerAgenda().forEach(it => {
+    if (it.feito || !it.data) return;
+    const t = quando(it).getTime(), janela = (it.aviso || 0) * 60000;
+    const chave = it.id + '|' + (it.aviso||0);
+    if (!avisados.has(chave) && agora >= t - janela && agora <= t + 60*60000){
+      avisados.add(chave); sessionStorage.setItem('mude-avisados', JSON.stringify([...avisados]));
+      mostrarLembrete(`${it.hora ? it.hora + ' · ' : ''}${it.titulo}${it.cliente ? ' · ' + it.cliente : ''}`);
+      if ('Notification' in window && Notification.permission === 'granted'){
+        try { new Notification('Mude Sistemas · Compromisso', { body: it.titulo }); } catch(e){}
+      }
+    }
+  });
+}
+function mostrarLembrete(txt){ $('lembreteTxt').textContent = 'Lembrete: ' + txt; $('lembrete').classList.add('ativo'); }
+$('lembreteOk').addEventListener('click', () => $('lembrete').classList.remove('ativo'));
+setInterval(verificarLembretes, 30000); verificarLembretes();
+
+$('aNotif').addEventListener('click', async () => {
+  if (!('Notification' in window)){ alert('Este navegador não oferece avisos. Os lembretes aparecem enquanto o APP estiver aberto.'); return; }
+  const r = await Notification.requestPermission();
+  alert(r === 'granted' ? 'Avisos ativados neste navegador.' : 'Avisos não autorizados. Os lembretes continuam aparecendo com o APP aberto.');
+});
+
+/* ===================== CONVERSOR ===================== */
+const UNIDADES = {
+  area: [ ['m2','metro quadrado (m²)',1], ['ha','hectare (ha)',10000], ['are','are (a)',100],
+          ['alqp','alqueire paulista',24200], ['alqm','alqueire mineiro',48400], ['km2','quilômetro quadrado (km²)',1000000],
+          ['acre','acre',4046.8564224], ['pe2','pé quadrado (ft²)',0.09290304] ],
+  distancia: [ ['mm','milímetro (mm)',0.001], ['cm','centímetro (cm)',0.01], ['m','metro (m)',1], ['km','quilômetro (km)',1000],
+          ['pe','pé (ft)',0.3048], ['jarda','jarda (yd)',0.9144], ['milha','milha (mi)',1609.344] ]
+};
+function preencherUnidades(){
+  const lista = UNIDADES[$('cTipo').value];
+  const opts = lista.map(u => `<option value="${u[0]}">${u[1]}</option>`).join('');
+  $('cDe').innerHTML = opts; $('cPara').innerHTML = opts;
+  $('cPara').value = lista[lista.length > 2 ? 2 : 1][0];
+  if ($('cTipo').value === 'area') $('cDe').value = 'alqp', $('cPara').value = 'm2';
+  converter();
+}
+function converter(){
+  const lista = UNIDADES[$('cTipo').value], v = parseFloat($('cValor').value);
+  const de = lista.find(u => u[0] === $('cDe').value), para = lista.find(u => u[0] === $('cPara').value);
+  if (!de || !para || !isFinite(v)) return;
+  const res = v * de[2] / para[2];
+  $('cRes').innerHTML = `<div class="dest"><small>${num(v,4)} ${de[1]} equivale a</small><b>${num(res,4)} ${para[1]}</b></div>`;
+  $('cTab').innerHTML = `<div class="tab-wrap"><table><thead><tr><th>Unidade</th><th class="num">Equivalente</th></tr></thead><tbody>${
+    lista.map(u => `<tr><td>${u[1]}</td><td class="num">${num(v*de[2]/u[2],4)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+$('cTipo').addEventListener('change', preencherUnidades);
+['cValor','cDe','cPara'].forEach(id => $(id).addEventListener('input', converter));
+['cDe','cPara'].forEach(id => $(id).addEventListener('change', converter));
+preencherUnidades();
+
+/* ===================== COMISSÃO ===================== */
+function calcularComissao(){
+  const V = parseFloat($('kVenda').value)||0, c = (parseFloat($('kCom').value)||0)/100,
+        imp = (parseFloat($('kImp').value)||0)/100, div = (parseFloat($('kDiv').value)||0)/100;
+  const bruta = V*c, impostos = bruta*imp, liquida = bruta - impostos, corretor = liquida*div, imobiliaria = liquida - corretor;
+  $('kRes').innerHTML = `
+    <div><small>Comissão bruta</small><b>${BRL(bruta)}</b></div>
+    <div><small>Impostos</small><b>${BRL(impostos)}</b></div>
+    <div><small>Comissão líquida</small><b>${BRL(liquida)}</b></div>
+    <div class="dest"><small>Parte do corretor</small><b>${BRL(corretor)}</b></div>
+    <div><small>Parte da imobiliária</small><b>${BRL(imobiliaria)}</b></div>`;
+}
+$('kCalcular').addEventListener('click', calcularComissao);
+calcularComissao();
+
+/* início: abre a aba indicada no endereço (depois que tudo foi definido) */
+abrirAba(location.hash.slice(1) || 'financeira');
+</script>
+</body>
+</html>

@@ -3,51 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#07080B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mude Sistemas">
+<meta name="robots" content="noindex,nofollow">
 <title>Mude Sistemas</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--preto:#0B0B0B;--ouro:#CCA427;--ouro2:#E2B024;--branco:#F4F1EA;--cinza:#8a8478;--linha:#e4dfd2}
+  :root{
+    --preto:#07080B; --grafite:#12141A; --ouro:#D4A935; --ouro2:#F0C75E;
+    --texto:#EDE8DA; --cinza:#9A9485; --vidro:rgba(255,255,255,.045); --vidro-borda:rgba(240,199,94,.18);
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--branco);color:var(--preto);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100%}
-  header{background:var(--preto);color:var(--branco);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;padding-top:calc(14px + env(safe-area-inset-top))}
-  header img{height:34px;display:block}
-  header .quem{margin-left:auto;text-align:right;font-size:13px;line-height:1.3}
-  header .quem b{color:var(--ouro2);font-weight:600}
+  html,body{margin:0;min-height:100%;background:var(--preto);color:var(--texto);
+    font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:
+      radial-gradient(1200px 600px at 10% -10%,rgba(212,169,53,.14),transparent 60%),
+      radial-gradient(900px 500px at 110% 10%,rgba(240,199,94,.08),transparent 60%),
+      url("assets/fundo.svg") center/cover fixed no-repeat,
+      var(--preto);}
   button{font:inherit;cursor:pointer}
-  .btn-sair{background:none;border:1px solid #3a3a3a;color:var(--branco);border-radius:8px;padding:6px 10px;font-size:12px}
-  main{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
-  h1{font-size:22px;margin:4px 0 4px;font-weight:600}
-  .sub{color:var(--cinza);font-size:14px;margin:0 0 18px}
-  .grupo{margin:26px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);font-weight:700}
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-  .card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:120px}
-  .card h3{margin:0;font-size:15px;font-weight:600}
-  .card p{margin:0;font-size:13px;color:var(--cinza);line-height:1.4;flex:1}
-  .card a,.card span.btn{align-self:flex-start;background:var(--preto);color:var(--ouro2);text-decoration:none;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:600}
-  .card.destaque{grid-column:1/-1;background:linear-gradient(135deg,#0B0B0B 0%,#2a2312 100%);border:1px solid var(--ouro);flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px 22px;min-height:0;padding:20px 22px}
-  .card.destaque h3{color:var(--ouro2);font-size:18px}
-  .card.destaque p{color:#d8cfb6;flex:1 1 260px}
-  .card.destaque a{background:var(--ouro2);color:var(--preto);padding:11px 20px;font-size:14px}
-  .card span.btn{background:#e9e4d7;color:#9b958a;cursor:default}
-  .tag-adm{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);border:1px solid var(--ouro);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-  /* login */
-  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--preto)}
-  .caixa{width:100%;max-width:380px;background:var(--branco);border-radius:16px;padding:30px 26px}
-  .caixa img{height:44px;display:block;margin:0 auto 18px}
-  .caixa h2{margin:0 0 6px;font-size:18px;text-align:center}
-  .caixa .sub{text-align:center;margin-bottom:16px}
-  label{display:block;font-size:13px;margin:12px 0 4px;color:#4a4740}
-  input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfc8b6;border-radius:10px;background:#fff}
-  .entrar{width:100%;margin-top:18px;background:var(--preto);color:var(--ouro2);border:0;border-radius:10px;padding:13px;font-weight:700;font-size:15px}
-  .entrar:disabled{opacity:.6}
-  .aviso{font-size:12px;color:#5b574e;line-height:1.45;margin-top:16px;background:#ece6d6;border-radius:10px;padding:10px 12px}
-  .erro{color:#9a2b1f;font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+  a{color:inherit}
   .oculto{display:none!important}
+
+  /* ---------- LOGIN ---------- */
+  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .caixa{width:100%;max-width:400px;padding:34px 28px;border-radius:24px;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--vidro-borda);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(212,169,53,.08);animation:subir .7s ease both}
+  .caixa img{height:44px;display:block;margin:0 auto 20px}
+  .caixa h2{margin:0 0 6px;font-size:20px;text-align:center;font-weight:700;letter-spacing:.02em}
+  .caixa .sub{color:var(--cinza);text-align:center;margin:0 0 18px;font-size:14px}
+  label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 6px;color:var(--cinza)}
+  input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;color:var(--texto);
+    background:rgba(0,0,0,.35);border:1px solid rgba(240,199,94,.2);outline:none;transition:border .2s, box-shadow .2s}
+  input:focus{border-color:var(--ouro2);box-shadow:0 0 0 3px rgba(240,199,94,.15)}
+  .entrar{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:15px;letter-spacing:.04em;
+    color:var(--preto);background:linear-gradient(135deg,#F0C75E,#D4A935);box-shadow:0 10px 30px rgba(212,169,53,.35)}
+  .entrar:disabled{opacity:.6}
+  .erro{color:#F08A7E;font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+  .aviso-login{font-size:12px;color:var(--cinza);line-height:1.5;margin-top:16px}
+
+  /* ---------- APP ---------- */
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:14px 18px;
+    padding-top:calc(14px + env(safe-area-inset-top));
+    background:rgba(7,8,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(240,199,94,.14)}
+  header img{height:30px;display:block}
+  header .quem{margin-left:auto;text-align:right;font-size:12px;line-height:1.35;color:var(--cinza)}
+  header .quem b{display:block;color:var(--ouro2);font-weight:700;font-size:13px}
+  .btn-sair{background:transparent;border:1px solid rgba(240,199,94,.3);color:var(--ouro2);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600}
+  main{max-width:1120px;margin:0 auto;padding:26px 16px 40px}
+  .boas{font-size:13px;color:var(--ouro);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+  h1{font-size:clamp(26px,5vw,36px);margin:0 0 6px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(90deg,#fff,#F0C75E 60%,#D4A935);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--cinza);font-size:14px;margin:0 0 22px}
+
+  .grupo{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+  .grupo .icone{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(240,199,94,.25),rgba(212,169,53,.05));border:1px solid rgba(240,199,94,.3);color:var(--ouro2)}
+  .grupo h2{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:800}
+  .grupo::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(240,199,94,.4),transparent)}
+
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;min-height:150px;
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;animation:subir .5s ease both}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 120px at var(--x,50%) -20%,rgba(240,199,94,.18),transparent 70%);opacity:0;transition:opacity .3s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(240,199,94,.45);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px rgba(212,169,53,.12)}
+  .card:hover::before{opacity:1}
+  .card .topo{display:flex;align-items:center;gap:12px}
+  .card .ico{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--preto);
+    background:linear-gradient(135deg,#F7DD8B,#D4A935);box-shadow:0 6px 18px rgba(212,169,53,.35)}
+  .card h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.25;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .card p{margin:0;font-size:13px;color:var(--cinza);line-height:1.5;flex:1}
+  .card .acao{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:700;
+    padding:9px 14px;border-radius:11px;color:var(--preto);background:linear-gradient(135deg,#F0C75E,#D4A935)}
+  .card .acao.breve{background:rgba(255,255,255,.06);color:#6f6a5e;border:1px dashed rgba(255,255,255,.15);cursor:default}
+  .tag{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro2);border:1px solid rgba(240,199,94,.45);border-radius:6px;padding:2px 6px;font-weight:700}
+
+  .destaque{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:16px 22px;min-height:0;padding:22px;
+    background:linear-gradient(120deg,rgba(212,169,53,.22),rgba(7,8,11,.2) 55%),linear-gradient(160deg,rgba(255,255,255,.06),transparent);
+    border-color:rgba(240,199,94,.4)}
+  .destaque .ico{flex-basis:54px;height:54px}
+  .destaque h3{font-size:18px}
+  .destaque p{flex:1 1 260px}
+  .destaque .acao{padding:12px 20px;font-size:14px}
+
+  .ferr{grid-column:auto}
+  .rodape{margin-top:48px;padding:20px 0 6px;border-top:1px solid rgba(255,255,255,.07);color:var(--cinza);font-size:12px;line-height:1.6;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+  .rodape a{color:var(--ouro2);text-decoration:none;font-weight:600}
+
+  @keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:520px){
+    main{padding:20px 12px 32px}
+    .grade{grid-template-columns:1fr;gap:12px}
+    .card{min-height:0}
+    .destaque{flex-direction:column;align-items:flex-start}
+    .destaque p{flex:0 0 auto}
+    header .quem{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -66,7 +129,7 @@
       <button class="entrar" id="btnEntrar" type="submit">Entrar</button>
     </form>
     <div class="erro" id="erroLogin"></div>
-    <div class="aviso">As ações realizadas nos sistemas da Mude Imóveis ficam registradas para acompanhamento da administração.</div>
+    <p class="aviso-login">Uso restrito à equipe Mude Imóveis. As ações realizadas nos sistemas ficam registradas para acompanhamento da administração.</p>
   </div>
 </section>
 
@@ -74,13 +137,19 @@
 <div id="telaApp" class="oculto">
   <header>
     <img src="logo-mude.png" alt="Mude Imóveis">
-    <div class="quem"><b id="nomeUsuario"></b><br><span id="perfilUsuario"></span></div>
+    <div class="quem"><b id="nomeUsuario"></b><span id="perfilUsuario"></span></div>
     <button class="btn-sair" id="btnSair" type="button">Sair</button>
   </header>
   <main>
-    <h1>Sistemas</h1>
-    <p class="sub">Acesse os sistemas liberados para o seu perfil.</p>
+    <p class="boas" id="saudacao"></p>
+    <h1>Seus sistemas</h1>
+    <p class="sub">Tudo o que você precisa para atender, avaliar e fechar negócios, em um só lugar.</p>
     <div id="menu"></div>
+
+    <footer class="rodape">
+      <span>© <span id="ano"></span> MRM Negócios e Consultorias Imobiliárias Ltda. · Mude Imóveis · CRECI-J 6052</span>
+      <a href="legal.html">Aviso legal, direitos autorais e termos de uso</a>
+    </footer>
   </main>
 </div>
 
@@ -90,29 +159,80 @@
 const SUPABASE_URL = 'https://fpzftkfuxgyzaqizxcga.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_9Oir4_zxd0stXPWnBv4riA_xRHZnozm';
 
-/* Sistemas do APP. "url" vazio = "Em breve".
-   "perfis": quem vê. "admin" = só o administrador. */
+/* Ícones (traço, 24x24) */
+const ICONES = {
+  propostas:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5l4 4L8 20H4v-4z"/>',
+  layers:'<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+  radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',
+  award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  building:'<path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M4 21h16"/><path d="M7 8h2M7 12h2M7 16h2M15 13h1M15 17h1"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/>',
+  calendario:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  agenda:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  regua:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>',
+  sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  seta:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  grupo_vendas:'<path d="M3 3h18v4H3zM5 7v14h14V7"/><path d="M9 11h6"/>',
+  grupo_mercado:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  grupo_avaliacao:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+  grupo_financ:'<rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M7 11h.01M17 15h.01"/>',
+  grupo_docs:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',
+  grupo_ferr:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
+};
+const ico = (nome, extra='') => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONES[nome]||''}</svg>`;
+
+/* Sistemas. "url" vazio = "Em breve". "perfis": quem vê. "adm": só administrador. */
+const GRUPOS = [
+  { id:'vendas',    nome:'Vendas e atendimento', icone:'grupo_vendas' },
+  { id:'mercado',   nome:'Mercado',              icone:'grupo_mercado' },
+  { id:'avaliacao', nome:'Avaliação',            icone:'grupo_avaliacao' },
+  { id:'financ',    nome:'Financiamento e registro', icone:'grupo_financ' },
+  { id:'docs',      nome:'Documentos',           icone:'grupo_docs' },
+  { id:'ferr',      nome:'Ferramentas úteis',    icone:'grupo_ferr' }
+];
+
 const SISTEMAS = [
-  { grupo:'Principal', nome:'Propostas', desc:'Tabelas de preço por empreendimento e propostas para clientes.', url:'https://mude-propostas.netlify.app/', perfis:['admin','corretor'], destaque:true },
-  { grupo:'Principal', nome:'Autorização de Vendas Interna', desc:'Autorização preenchida pelo corretor, para o cliente assinar.', url:'https://marubensmude.github.io/autorizacao-mude/preencher-interno.html', perfis:['admin','corretor'], destaque:true },
-  { grupo:'Mercado', nome:'Buscar amostras', desc:'Amostras de imóveis do catálogo do Radar.', url:'amostras/', perfis:['admin','corretor'] },
-  { grupo:'Mercado', nome:'Radar', desc:'Varreduras e briefings de mercado.', url:'', perfis:['admin'] },
+  /* Vendas e atendimento */
+  { grupo:'vendas', nome:'Propostas', icone:'propostas', desc:'Tabelas de preço por empreendimento e propostas para clientes.', url:'https://mude-propostas.netlify.app/', perfis:['admin','corretor'], destaque:true },
+  { grupo:'vendas', nome:'Autorização de Vendas Interna', icone:'pen', desc:'Autorização preenchida pelo corretor, para o cliente assinar.', url:'https://marubensmude.github.io/autorizacao-mude/preencher-interno.html', perfis:['admin','corretor'], destaque:true },
+  { grupo:'vendas', nome:'Mude Leads', icone:'chat', desc:'Atendimento e resposta aos leads. Uso exclusivo da equipe.', url:'https://business.imoveismude.com.br/mude-leads/', perfis:['admin','corretor'] },
+  { grupo:'vendas', nome:'Six Main Points', icone:'layers', desc:'Envie o link ao cliente pelo WhatsApp, ou preencha para ele.', url:'https://clientes.imoveismude.com.br/six-main-points-mude.html', perfis:['admin','corretor'] },
+  { grupo:'vendas', nome:'Ficha de Simulação', icone:'calc', desc:'Preencha e simule. Use "Copiar link" para enviar ao cliente pelo WhatsApp.', url:'https://clientes.imoveismude.com.br/simulador-mude/ficha.html', perfis:['admin','corretor'] },
 
-  { grupo:'Avaliação', nome:'Mude Avaliações (PTAM)', desc:'Pareceres técnicos de avaliação mercadológica.', url:'', perfis:['admin'], adm:true },
-  { grupo:'Avaliação', nome:'Gerador de PTAM', desc:'Geração dos PTAM da Mude Imóveis.', url:'', perfis:['admin'], adm:true },
+  /* Mercado */
+  { grupo:'mercado', nome:'Buscar amostras', icone:'search', desc:'Amostras de imóveis do catálogo do Radar.', url:'amostras/', perfis:['admin','corretor'] },
+  { grupo:'mercado', nome:'Radar', icone:'radar', desc:'Varreduras e briefings de mercado.', url:'', perfis:['admin'] },
 
-  { grupo:'Certidões', nome:'Painel de Certidões Negativas', desc:'Consulta e controle das certidões dos imóveis.', url:'https://business.imoveismude.com.br/painel-certidoes-mude_2.html/', perfis:['admin','corretor'] },
+  /* Avaliação */
+  { grupo:'avaliacao', nome:'Mude Avaliações (PTAM)', icone:'award', desc:'Pareceres técnicos de avaliação mercadológica.', url:'', perfis:['admin'], adm:true },
+  { grupo:'avaliacao', nome:'Gerador de PTAM', icone:'sliders', desc:'Geração dos PTAM da Mude Imóveis.', url:'', perfis:['admin'], adm:true },
+  { grupo:'avaliacao', nome:'Opinião Imobiliária', icone:'sparkle', desc:'Opinião de valor com base em imóveis similares do Radar.', url:'', perfis:['admin','corretor'] },
 
-  { grupo:'Financiamento', nome:'Simulador de Financiamento', desc:'Simulação de financiamento para o cliente.', url:'https://business.imoveismude.com.br/simulador-mude/', perfis:['admin','corretor'] },
-  { grupo:'Financiamento', nome:'Ficha de Simulação', desc:'Preencha e simule. Use "Copiar link" para enviar ao cliente pelo WhatsApp.', url:'https://clientes.imoveismude.com.br/simulador-mude/ficha.html', perfis:['admin','corretor'] },
+  /* Financiamento e registro */
+  { grupo:'financ', nome:'Simulador de Financiamento', icone:'trend', desc:'Simulação de financiamento para o cliente.', url:'https://business.imoveismude.com.br/simulador-mude/', perfis:['admin','corretor'] },
+  { grupo:'financ', nome:'Mude Registro', icone:'building', desc:'Cálculo do custo de aquisição de imóveis urbanos.', url:'https://business.imoveismude.com.br/mude-registro/', perfis:['admin','corretor'] },
 
-  { grupo:'Documentos', nome:'Assinatura Mude', desc:'Envio de documentos para assinatura digital e protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
-  { grupo:'Documentos', nome:'Modelos de Documentos', desc:'Preencha os modelos e envie para assinatura ou protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
-  { grupo:'Documentos', nome:'Mude Registro', desc:'Cálculo do custo de aquisição de imóveis urbanos.', url:'https://business.imoveismude.com.br/mude-registro/', perfis:['admin','corretor'] },
+  /* Documentos */
+  { grupo:'docs', nome:'Assinatura Mude', icone:'pen', desc:'Envio de documentos para assinatura digital e protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
+  { grupo:'docs', nome:'Modelos de Documentos', icone:'propostas', desc:'Preencha os modelos e envie para assinatura ou protocolo.', url:'https://assinatura.imoveismude.com.br', perfis:['admin','corretor'] },
+  { grupo:'docs', nome:'Painel de Certidões Negativas', icone:'shield', desc:'Consulta e controle das certidões dos imóveis.', url:'https://business.imoveismude.com.br/painel-certidoes-mude_2.html/', perfis:['admin','corretor'] },
 
-  { grupo:'Clientes', nome:'Mude Leads', desc:'Atendimento e resposta aos leads. Uso exclusivo da equipe.', url:'https://business.imoveismude.com.br/mude-leads/', perfis:['admin','corretor'] },
-  { grupo:'Clientes', nome:'Six Main Points', desc:'Envie o link ao cliente pelo WhatsApp, ou preencha para ele.', url:'https://clientes.imoveismude.com.br/six-main-points-mude.html', perfis:['admin','corretor'] },
-  { grupo:'Clientes', nome:'Gerador de QR Code', desc:'Gere QR Codes para materiais e imóveis.', url:'./qrcode.html', perfis:['admin','corretor'] },
+  /* Ferramentas úteis */
+  { grupo:'ferr', nome:'Calculadora financeira', icone:'calc', desc:'Parcelas (Price e SAC), juros, valor futuro e taxas.', url:'ferramentas/#financeira', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Calculadora de datas', icone:'calendario', desc:'Diferença entre datas e prazos em dias úteis.', url:'ferramentas/#datas', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Calendário', icone:'calendario', desc:'Feriados nacionais e datas comemorativas.', url:'ferramentas/#calendario', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Agenda de compromissos', icone:'agenda', desc:'Visitas, reuniões e lembretes para organizar o seu dia.', url:'ferramentas/#agenda', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Conversor de medidas', icone:'regua', desc:'Áreas (m², alqueires, hectares) e distâncias.', url:'ferramentas/#conversor', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Comissão e impostos', icone:'percent', desc:'Quanto sobra da comissão, com impostos e divisão.', url:'ferramentas/#comissao', perfis:['admin','corretor'] },
+  { grupo:'ferr', nome:'Gerador de QR Code', icone:'qr', desc:'QR Codes para materiais e imóveis.', url:'qrcode.html', perfis:['admin','corretor'] }
 ];
 
 /* ===================== LÓGICA ===================== */
@@ -125,19 +245,31 @@ function mostrar(tela){
   $('telaApp').classList.toggle('oculto', tela !== 'app');
 }
 
+function saudacao(){
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+}
+
 function montarMenu(perfil){
-  const grupos = {};
-  SISTEMAS.filter(s => s.perfis.includes(perfil)).forEach(s => (grupos[s.grupo] ??= []).push(s));
-  $('menu').innerHTML = Object.entries(grupos).map(([g, itens]) =>
-    `<div class="grupo">${esc(g)}</div><div class="grade">` +
-    itens.map(s => {
+  $('saudacao').textContent = saudacao() + ',';
+  const html = GRUPOS.map(g => {
+    const itens = SISTEMAS.filter(s => s.grupo === g.id && s.perfis.includes(perfil));
+    if (!itens.length) return '';
+    const cards = itens.map(s => {
+      const destaque = s.destaque ? ' destaque' : '';
+      const tag = s.adm ? '<span class="tag">Administrador</span>' : '';
       const botao = s.url
-        ? `<a href="${esc(s.url)}">Abrir</a>`
-        : `<span class="btn">Em breve</span>`;
-      const tag = s.adm ? '<span class="tag-adm">Administrador</span>' : '';
-      return `<div class="card${s.destaque?' destaque':''}"><h3>${esc(s.nome)}${tag}</h3><p>${esc(s.desc)}</p>${botao}</div>`;
-    }).join('') + `</div>`
-  ).join('');
+        ? `<a class="acao" href="${esc(s.url)}">Abrir ${ico('seta','width="16" height="16"')}</a>`
+        : `<span class="acao breve">Em breve</span>`;
+      return `<article class="card${destaque}"><div class="topo"><div class="ico">${ico(s.icone)}</div><h3>${esc(s.nome)} ${tag}</h3></div><p>${esc(s.desc)}</p>${botao}</article>`;
+    }).join('');
+    return `<section><div class="grupo"><div class="icone">${ico(g.icone)}</div><h2>${esc(g.nome)}</h2></div><div class="grade">${cards}</div></section>`;
+  }).join('');
+  $('menu').innerHTML = html;
+  /* brilho que segue o cursor */
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+  }));
 }
 
 async function carregarPerfil(user){
@@ -190,6 +322,7 @@ async function sair(){
 
 $('formLogin').addEventListener('submit', entrar);
 $('btnSair').addEventListener('click', sair);
+$('ano').textContent = new Date().getFullYear();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
