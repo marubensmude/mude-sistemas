@@ -13,8 +13,14 @@
   header img { height:44px; }
   header .titulo { font-weight:700; letter-spacing:.3px; }
   header .titulo span { color:var(--dourado); }
+  header .voltar { color:var(--branco); text-decoration:none; font-size:14px; border:1px solid #3A3A3A; padding:6px 10px; border-radius:6px; white-space:nowrap; }
+  header .voltar:hover { border-color:var(--dourado); color:var(--dourado); }
   header .sair { margin-left:auto; background:none; border:1px solid var(--dourado); color:var(--dourado); padding:6px 12px; border-radius:6px; cursor:pointer; }
-  main { max-width:960px; margin:0 auto; padding:20px; }
+  main { max-width:960px; margin:0 auto; padding:20px; min-width:0; }
+  .card, #telaApp { min-width:0; }
+  #resultadoTabela { overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%; }
+  #resultadoTabela table { min-width:520px; }
+  @media (max-width:640px){ main { padding:14px; } header { padding:12px 14px; gap:10px; } header img { height:36px; } th, td { font-size:13px; padding:7px 4px; } }
   h1 { font-size:22px; margin:8px 0 4px; }
   .sub { color:var(--cinza); margin:0 0 18px; }
   .card { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:18px; margin-bottom:18px; }
@@ -41,6 +47,7 @@
 <header>
   <img src="logo-mude.png" alt="Mude Imóveis">
   <div class="titulo">Mude <span>Sistemas</span></div>
+  <a class="voltar" href="../" aria-label="Voltar ao menu de sistemas">&larr; Menu</a>
   <button class="sair oculto" id="btnSair">Sair</button>
 </header>
 
