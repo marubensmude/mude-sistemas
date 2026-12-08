@@ -40,6 +40,15 @@
   .btn.sec{background:var(--branco);color:var(--texto);border:1px solid #D6D3CB}
   .btn.sec:hover{background:#F0EEE8}
   .btn.perigo{background:var(--branco);color:#B3261E;border:1px solid #E7B9B4}
+  .teclado{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .teclado button{min-height:54px;border:1px solid #D6D3CB;border-radius:12px;background:var(--branco);color:var(--texto);font-size:18px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+  .teclado button:hover{background:#F0EEE8}
+  .teclado button.op{background:#F0EEE8;color:var(--texto2)}
+  .teclado button.igual{background:var(--grafite);color:#fff;border-color:var(--grafite)}
+  .teclado button.zero{grid-column:span 2}
+  .visor{background:var(--offwhite);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;min-height:86px;text-align:right}
+  .visor small{display:block;min-height:18px;font-size:13px;color:var(--texto2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .visor b{display:block;font-size:30px;color:var(--texto);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
   .res{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
   .res div{background:var(--offwhite);border:1px solid var(--linha);border-radius:12px;padding:12px}
   .res small{display:block;font-size:11px;color:var(--texto2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
@@ -90,6 +99,7 @@
 
 <main>
   <nav class="abas" role="tablist">
+    <button data-aba="calculadora">Calculadora</button>
     <button data-aba="financeira">Financeira</button>
     <button data-aba="datas">Datas</button>
     <button data-aba="calendario">Calendário</button>
@@ -97,6 +107,38 @@
     <button data-aba="conversor">Conversor</button>
     <button data-aba="comissao">Comissão e impostos</button>
   </nav>
+
+  <!-- CALCULADORA -->
+  <section class="painel" id="calculadora">
+    <div class="vidro">
+      <h2>Calculadora</h2>
+      <p class="ajuda">Operações básicas, com parênteses e porcentagem. Também funciona pelo teclado.</p>
+      <div class="visor"><small id="calcExpr"></small><b id="calcRes">0</b></div>
+      <div class="teclado" id="calcTeclas">
+        <button class="op" data-t="C">C</button>
+        <button class="op" data-t="(">(</button>
+        <button class="op" data-t=")">)</button>
+        <button class="op" data-t="/">÷</button>
+        <button data-t="7">7</button>
+        <button data-t="8">8</button>
+        <button data-t="9">9</button>
+        <button class="op" data-t="*">×</button>
+        <button data-t="4">4</button>
+        <button data-t="5">5</button>
+        <button data-t="6">6</button>
+        <button class="op" data-t="-">−</button>
+        <button data-t="1">1</button>
+        <button data-t="2">2</button>
+        <button data-t="3">3</button>
+        <button class="op" data-t="+">+</button>
+        <button data-t="0" class="zero">0</button>
+        <button data-t=".">,</button>
+        <button class="igual" data-t="=">=</button>
+        <button class="op" data-t="%">%</button>
+        <button class="op" data-t="back">⌫</button>
+      </div>
+    </div>
+  </section>
 
   <!-- FINANCEIRA -->
   <section class="painel" id="financeira">
@@ -534,6 +576,88 @@ function calcularComissao(){
 }
 $('kCalcular').addEventListener('click', calcularComissao);
 calcularComissao();
+
+/* Calculadora: avaliação segura (sem eval), com precedência e parênteses */
+(function () {
+  var expr = '', resultado = '0', ultimo = '0';
+  function avaliar(t) {
+    var pos = 0;
+    function esp() { while (t[pos] === ' ') pos++; }
+    function num() {
+      esp(); var ini = pos;
+      while (pos < t.length && /[0-9.]/.test(t[pos])) pos++;
+      if (ini === pos) throw new Error('num');
+      var v = parseFloat(t.slice(ini, pos).replace(',', '.'));
+      if (isNaN(v)) throw new Error('num');
+      return v;
+    }
+    function fator() {
+      esp();
+      if (t[pos] === '-') { pos++; return -fator(); }
+      if (t[pos] === '(') { pos++; var v = soma(); esp(); if (t[pos] !== ')') throw new Error('par'); pos++; return v; }
+      return num();
+    }
+    function termo() {
+      var v = fator();
+      for (;;) { esp();
+        if (t[pos] === '*') { pos++; v *= fator(); }
+        else if (t[pos] === '/') { pos++; var d = fator(); if (d === 0) throw new Error('zero'); v /= d; }
+        else return v; }
+    }
+    function soma() {
+      var v = termo();
+      for (;;) { esp();
+        if (t[pos] === '+') { pos++; v += termo(); }
+        else if (t[pos] === '-') { pos++; v -= termo(); }
+        else return v; }
+    }
+    var r = soma(); esp();
+    if (pos !== t.length) throw new Error('fim');
+    return r;
+  }
+  function formatar(v) {
+    if (!isFinite(v)) return 'Erro';
+    var r = Math.round(v * 1e10) / 1e10;
+    return r.toLocaleString('pt-BR', { maximumFractionDigits: 10 });
+  }
+  function atualizar() {
+    $('calcExpr').textContent = expr.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+    $('calcRes').textContent = resultado;
+  }
+  function calcular() {
+    if (!expr) return;
+    try { resultado = formatar(avaliar(expr.replace(/%/g, '/100'))); expr = ''; }
+    catch (e) { resultado = 'Erro'; }
+  }
+  function tecla(t) {
+    if (t === 'C') { expr = ''; resultado = '0'; ultimo = '0'; }
+    else if (t === 'back') { expr = expr.slice(0, -1); if (!expr) resultado = '0'; }
+    else if (t === '=') { calcular(); }
+    else {
+      if (resultado === 'Erro') { expr = ''; resultado = '0'; }
+      if (resultado !== '0' && !expr && /[0-9.]/.test(t) === false && /[0-9]/.test(resultado.replace(/\./g, ''))) { expr = resultado.replace(/\./g, '').replace(',', '.'); }
+      expr += t;
+      if (t === '.') expr = expr.replace(/\.(?=[^.]*$)/, '');
+      resultado = '0';
+      try { ultimo = formatar(avaliar(expr.replace(/%/g, '/100'))); } catch (e) { }
+      resultado = ultimo;
+    }
+    atualizar();
+  }
+  document.querySelectorAll('#calcTeclas button').forEach(function (b) {
+    b.addEventListener('click', function () { tecla(b.dataset.t); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!$('calculadora').classList.contains('ativo')) return;
+    if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+    var k = ev.key;
+    if (/^[0-9+\-*/().%]$/.test(k)) { ev.preventDefault(); tecla(k); }
+    else if (k === ',') { ev.preventDefault(); tecla('.'); }
+    else if (k === 'Enter' || k === '=') { ev.preventDefault(); tecla('='); }
+    else if (k === 'Backspace') { ev.preventDefault(); tecla('back'); }
+    else if (k === 'Escape') { ev.preventDefault(); tecla('C'); }
+  });
+})();
 
 /* início: abre a aba indicada no endereço (depois que tudo foi definido) */
 abrirAba(location.hash.slice(1) || 'financeira');
