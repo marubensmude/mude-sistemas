@@ -92,6 +92,11 @@
 </header>
 
 <main>
+  <div id="migracaoAgenda" style="display:none;background:#FFF8E6;border:1px solid #D8B25A;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px">
+    <p id="migracaoTxt" style="margin:0 0 8px"></p>
+    <button class="btn" id="migracaoCopiar" type="button">Copiar compromissos</button>
+    <span id="migracaoOk" style="margin-left:8px"></span>
+  </div>
 
   <!-- CALCULADORA -->
   <section class="painel" id="calculadora">
@@ -540,6 +545,23 @@ calcularComissao();
 
 /* início: todas as ferramentas ficam abertas; só o calendário precisa ser desenhado */
 desenharCalendario();
+
+/* Migração única: copia os compromissos da antiga Agenda deste aparelho para colar no app. */
+(function(){
+  let antigos = [];
+  try { antigos = JSON.parse(localStorage.getItem('mude-agenda-v1')) || []; } catch(e) { antigos = []; }
+  if (!antigos.length) return;
+  const linhas = antigos
+    .slice().sort((x,y) => String(x.data).localeCompare(String(y.data)) || String(x.hora||'').localeCompare(String(y.hora||'')))
+    .map(it => [it.data, it.hora, it.titulo, it.cliente ? 'Cliente: ' + it.cliente : '', it.local ? 'Local: ' + it.local : '', it.feito ? '(feito)' : ''].filter(Boolean).join(' · '));
+  const texto = linhas.join('\n');
+  $('migracaoTxt').textContent = 'Você tem ' + antigos.length + ' compromisso(s) salvo(s) neste aparelho, da antiga Agenda. Copie e cole no app para não perder.';
+  $('migracaoAgenda').style.display = 'block';
+  $('migracaoCopiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(texto); $('migracaoOk').textContent = 'Copiado.'; }
+    catch(e) { window.prompt('Copie o texto abaixo:', texto); }
+  });
+})();
 </script>
 </body>
 </html>
